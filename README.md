@@ -1,12 +1,12 @@
 # Project
 
-## Update 11
+## Update 45
 
 This project includes various utilities and tools.
 
 ### Features
 
-- Feature 11
+- Feature 45
 - Utility functions
 - Configuration management
 
@@ -24,9 +24,4 @@ const utils = require('./src/utils');
 
 ### Changelog
 
-- Update 11: Added new features and improvements
-
-
-## Update 27
-
-Added new features and improvements in update 27.
+- Update 45: Added new features and improvements
