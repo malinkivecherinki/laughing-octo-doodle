@@ -25,3 +25,8 @@ const utils = require('./src/utils');
 ### Changelog
 
 - Update 11: Added new features and improvements
+
+
+## Update 27
+
+Added new features and improvements in update 27.
