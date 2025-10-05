@@ -16,3 +16,9 @@ describe('Feature 7', function() {
 function newFunction9() {
     return 9;
 }
+
+
+// Update 10
+function newFunction10() {
+    return 10;
+}
