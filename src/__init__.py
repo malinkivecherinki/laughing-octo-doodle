@@ -1,0 +1,3 @@
+"""
+ImageProcessor package.
+"""
