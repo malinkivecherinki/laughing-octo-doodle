@@ -1,41 +1,42 @@
-#!/usr/bin/env python3
 """
-ImageProcessor - Image processing and manipulation library.
+Laughing Octo Doodle - Feature Enhancement
 """
 
-from PIL import Image
-from pathlib import Path
-from typing import Tuple, Optional
+def process_data(data):
+    """Process and validate input data"""
+    if not data:
+        raise ValueError("Data cannot be empty")
+    
+    processed = []
+    for item in data:
+        if isinstance(item, dict):
+            processed.append(validate_item(item))
+        else:
+            processed.append(str(item).strip())
+    
+    return processed
 
-class ImageProcessor:
-    """Image processing utilities."""
-    def __init__(self, image_path: str):
-        self.image = Image.open(image_path)
-        self.path = Path(image_path)
-    
-    def resize(self, size: Tuple[int, int]) -> 'ImageProcessor':
-        """Resize image."""
-        self.image = self.image.resize(size)
-        return self
-    
-    def rotate(self, degrees: int) -> 'ImageProcessor':
-        """Rotate image."""
-        self.image = self.image.rotate(degrees)
-        return self
-    
-    def save(self, output_path: Optional[str] = None) -> None:
-        """Save processed image."""
-        if output_path is None:
-            output_path = str(self.path.parent / f"processed_{self.path.name}")
-        self.image.save(output_path)
-    
-    def get_info(self) -> dict:
-        """Get image information."""
-        return {
-            "size": self.image.size,
-            "mode": self.image.mode,
-            "format": self.image.format
-        }
+def validate_item(item):
+    """Validate individual item structure"""
+    required_fields = ['id', 'name']
+    for field in required_fields:
+        if field not in item:
+            raise ValueError(f"Missing required field: {field}")
+    return item
 
-if __name__ == "__main__":
-    print("ImageProcessor module loaded")
+class DataProcessor:
+    """Main data processing class"""
+    
+    def __init__(self, config=None):
+        self.config = config or {}
+        self.cache = {}
+    
+    def process(self, data):
+        """Main processing method"""
+        cache_key = hash(str(data))
+        if cache_key in self.cache:
+            return self.cache[cache_key]
+        
+        result = process_data(data)
+        self.cache[cache_key] = result
+        return result
