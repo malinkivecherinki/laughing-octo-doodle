@@ -10,3 +10,9 @@ describe('Feature 7', function() {
         assert.strictEqual(true, true);
     });
 });
+
+
+// Update 9
+function newFunction9() {
+    return 9;
+}
